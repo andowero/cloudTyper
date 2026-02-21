@@ -1,0 +1,248 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+#instructions {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#instructions h1 {
+    color: #333;
+}
+
+#instructions p {
+    color: #666;
+}
+
+#canvasButtons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#difficultyButtons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    pointer-events: auto;
+}
+
+#easyButton, #mediumButton, #hardButton {
+    padding: 12px 20px;
+    font-size: 18px;
+    background-color: #4682B4;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+}
+
+#easyButton:hover, #mediumButton:hover, #hardButton:hover {
+    background-color: #5a9bd5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+#playAgainButton {
+    display: none;
+    background-color: #4CAF50;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: auto;
+    padding: 12px 20px;
+    font-size: 18px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+#playAgainButton:hover {
+    background-color: #45a049;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Fullscreen button styling */
+.corner-button {
+    position: absolute;
+    padding: 8px 12px;
+    font-size: 14px;
+    background-color: #4682B4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 20;
+    pointer-events: auto;
+    min-width: 120px; /* Ensure consistent minimum width */
+    text-align: center; /* Center button text */
+}
+
+#fullscreenButton {
+    bottom: 10px;
+    right: 10px;
+}
+
+#muteButton {
+    bottom: 10px;
+    right: 130px; /* Adjusted position to be closer to fullscreen button */
+}
+
+.corner-button:hover {
+    background-color: #5a9bd5;
+    transform: scale(1.05);
+}
+
+#fullscreenButton {
+    display: block !important;
+}
+
+/* Fullscreen container styling */
+.fullscreen-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #f0f8ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.fullscreen-game {
+    width: 90vw;
+    height: 80vh;
+    max-width: 1200px;
+    max-height: 900px;
+}
+
+body {
+    position: relative;
+    height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f0f8ff;
+    font-family: Arial, sans-serif;
+}
+
+body:-webkit-full-screen {
+    padding: 0;
+}
+
+body:-moz-full-screen {
+    padding: 0;
+}
+
+body:-ms-fullscreen {
+    padding: 0;
+}
+
+body:fullscreen {
+    padding: 0;
+}
+
+#instructions {
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+#instructions h1 {
+    color: #333;
+}
+
+#instructions p {
+    color: #666;
+}
+
+#gameContainer {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+}
+
+#gameContainer:-webkit-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+}
+
+#gameContainer:-moz-full-screen {
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+}
+
+#gameContainer:-ms-fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+}
+
+#gameContainer:fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #4682B4;
+    background-color: #87CEEB; /* Sky blue */
+    border-radius: 8px;
+}
+
+#restartButton {
+    display: none;
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#restartButton:hover {
+    background-color: #45a049;
+}

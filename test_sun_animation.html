@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sun Animation Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        canvas { border: 1px solid #000; margin: 20px 0; }
+        .info { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Sun Animation Test</h1>
+    <div class="info">
+        <p>This test verifies that the sun animation works correctly.</p>
+        <p>You should see the sun changing between 4 different frames.</p>
+        <p>Current frame: <span id="currentFrame">0</span></p>
+    </div>
+    <canvas id="testCanvas" width="800" height="600"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('testCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Sun animation state
+        const sunAnimation = {
+            currentFrame: 0,
+            frameCount: 4,  // 2x2 grid = 4 frames
+            frameWidth: 421.5,  // 843px / 2
+            frameHeight: 400,   // 800px / 2
+            frameDelay: 0,      // Frame counter for animation timing
+            frameChangeInterval: 5, // Change frame every 5 game loops (faster for testing)
+            getCurrentFrameX: function() {
+                return (this.currentFrame % 2) * this.frameWidth;
+            },
+            getCurrentFrameY: function() {
+                return Math.floor(this.currentFrame / 2) * this.frameHeight;
+            }
+        };
+        
+        const sunImage = new Image();
+        sunImage.src = 'assets/sun.png';
+        sunImage.onload = function() {
+            console.log('Sun image loaded successfully');
+            console.log('Image dimensions:', sunImage.width, 'x', sunImage.height);
+        };
+        sunImage.onerror = function() {
+            console.error('Failed to load sun image');
+        };
+        
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw some background
+            ctx.fillStyle = '#87CEEB'; // Sky blue
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw sun with animation
+            if (sunImage.complete && sunImage.naturalWidth !== 0) {
+                // Update sun animation frame
+                sunAnimation.frameDelay++;
+                if (sunAnimation.frameDelay >= sunAnimation.frameChangeInterval) {
+                    sunAnimation.frameDelay = 0;
+                    sunAnimation.currentFrame = (sunAnimation.currentFrame + 1) % sunAnimation.frameCount;
+                    document.getElementById('currentFrame').textContent = sunAnimation.currentFrame;
+                }
+                
+                // Draw only the current animation frame
+                const frameX = sunAnimation.getCurrentFrameX();
+                const frameY = sunAnimation.getCurrentFrameY();
+                ctx.drawImage(
+                    sunImage,
+                    frameX, frameY, sunAnimation.frameWidth, sunAnimation.frameHeight,  // Source rectangle
+                    canvas.width / 2 - 50, canvas.height / 2 - 100, 100, 100  // Destination rectangle
+                );
+                
+                // Draw frame info
+                ctx.fillStyle = '#000';
+                ctx.font = '16px Arial';
+                ctx.fillText(`Frame: ${sunAnimation.currentFrame} (${frameX.toFixed(1)}, ${frameY})`, 20, 30);
+                ctx.fillText(`Source: ${sunAnimation.frameWidth}x${sunAnimation.frameHeight}`, 20, 50);
+                ctx.fillText(`Dest: 100x100`, 20, 70);
+            } else {
+                // Fallback sun
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, canvas.height / 2 - 50, 50, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = '#000';
+                ctx.font = '16px Arial';
+                ctx.fillText('Sun image not loaded yet...', 20, 30);
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Start the test
+        gameLoop();
+    </script>
+</body>
+</html>

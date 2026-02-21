@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Game Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .pass { background-color: #d4edda; color: #155724; }
+        .fail { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>Typing Game Test Results</h1>
+    
+    <div class="test-result info">
+        <strong>Test Setup:</strong> The game has been updated with the following features:
+        <ul>
+            <li>Clouds are no longer static - they float across the screen</li>
+            <li>When a letter is pressed, the cloud loses its letter and changes color</li>
+            <li>After losing its letter, the cloud floats away to the side or top</li>
+            <li>The rainbow and sun are always visible behind the clouds</li>
+            <li>Cloud overlap prevention has been improved</li>
+            <li>Asset renamed: cloud.png → cloud_with_letter.png</li>
+            <li>New asset added: cloud_without_letter.png</li>
+        </ul>
+    </div>
+    
+    <div class="test-result info">
+        <strong>Manual Testing Instructions:</strong>
+        <ol>
+            <li>Open <code>index.html</code> in a web browser</li>
+            <li>Verify that clouds with letters appear on screen</li>
+            <li>Press a letter key that matches a cloud's letter</li>
+            <li>Observe that the cloud loses its letter and changes color</li>
+            <li>Watch as the cloud floats away to the side or top</li>
+            <li>Verify that the sun and rainbow are always visible in the background</li>
+            <li>Check that clouds don't overlap significantly</li>
+            <li>Continue pressing letters until all clouds are cleared</li>
+            <li>Verify that the "Play Again" button appears</li>
+        </ol>
+    </div>
+    
+    <div class="test-result info">
+        <strong>Expected Behavior:</strong>
+        <ul>
+            <li>Clouds should float slowly across the screen</li>
+            <li>When a correct letter is pressed, the cloud should immediately lose its letter and turn pink</li>
+            <li>The cloud should then float away quickly in a random direction (right, left, or up)</li>
+            <li>The sun (gold circle) should be visible in the center-top area</li>
+            <li>The rainbow (colored stripes) should be visible in the center-bottom area</li>
+            <li>Clouds should not spawn too close to each other or in the sun/rainbow areas</li>
+            <li>After all clouds are cleared, the game should show the restart button</li>
+        </ul>
+    </div>
+    
+    <div class="test-result info">
+        <strong>Troubleshooting:</strong>
+        <ul>
+            <li>If images don't load, check the browser console for errors</li>
+            <li>Make sure all asset files are in the <code>assets/</code> directory</li>
+            <li>Verify that <code>cloud_with_letter.png</code> and <code>cloud_without_letter.png</code> exist</li>
+            <li>If clouds behave unexpectedly, check the JavaScript console for errors</li>
+        </ul>
+    </div>
+</body>
+</html>

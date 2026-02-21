@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Wrong Letter Effect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        canvas {
+            border: 1px solid black;
+            background-color: lightblue;
+        }
+        .test-info {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Wrong Letter Effect</h1>
+    <div class="test-info">
+        <p>Press any letter key to test the wrong letter effect.</p>
+        <p>The screen should flash black for 250ms when you press a wrong letter.</p>
+        <p>Effect should work even if you press the same wrong letter multiple times.</p>
+    </div>
+    <canvas id="testCanvas" width="400" height="300"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('testCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const gameState = {
+            wrongLetterEffectActive: false,
+            wrongLetterEffectTimeout: null
+        };
+        
+        function activateWrongLetterEffect() {
+            // Clear any existing timeout to prevent multiple effects from stacking
+            if (gameState.wrongLetterEffectTimeout) {
+                clearTimeout(gameState.wrongLetterEffectTimeout);
+            }
+            
+            // Activate the effect
+            gameState.wrongLetterEffectActive = true;
+            console.log('Wrong letter effect activated');
+            
+            // Set timeout to deactivate after 250ms
+            gameState.wrongLetterEffectTimeout = setTimeout(() => {
+                gameState.wrongLetterEffectActive = false;
+                gameState.wrongLetterEffectTimeout = null;
+                console.log('Wrong letter effect deactivated');
+            }, 250);
+        }
+        
+        function gameLoop() {
+            // Draw black background if wrong letter effect is active
+            if (gameState.wrongLetterEffectActive) {
+                ctx.fillStyle = 'black';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            } else {
+                // Normal background
+                ctx.fillStyle = 'lightblue';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw some test content
+                ctx.fillStyle = 'black';
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Press any letter key', canvas.width/2, canvas.height/2 - 20);
+                ctx.fillText('to test wrong letter effect', canvas.width/2, canvas.height/2 + 20);
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Event listener for key presses
+        document.addEventListener('keydown', (e) => {
+            const pressedLetter = e.key.toUpperCase();
+            const isLetter = /^[A-Z]$/.test(pressedLetter);
+            
+            if (isLetter) {
+                console.log(`Letter pressed: ${pressedLetter}`);
+                activateWrongLetterEffect();
+            }
+        });
+        
+        // Start the game loop
+        gameLoop();
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Smooth Wrong Letter Effect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        canvas {
+            border: 1px solid black;
+            background-color: lightblue;
+        }
+        .test-info {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Smooth Wrong Letter Effect</h1>
+    <div class="test-info">
+        <p>Press any letter key to test the smooth wrong letter effect.</p>
+        <p>The screen should smoothly fade to semi-transparent black and back in 200ms total.</p>
+        <p>Effect should work even if you press the same wrong letter multiple times.</p>
+        <p>Current opacity: <span id="opacityValue">0</span></p>
+    </div>
+    <canvas id="testCanvas" width="400" height="300"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('testCanvas');
+        const ctx = canvas.getContext('2d');
+        const opacityDisplay = document.getElementById('opacityValue');
+        
+        const gameState = {
+            wrongLetterEffectOpacity: 0,
+            wrongLetterEffectTimeout: null
+        };
+        
+        function activateWrongLetterEffect() {
+            // Clear any existing timeout to prevent multiple effects from stacking
+            if (gameState.wrongLetterEffectTimeout) {
+                if (gameState.wrongLetterEffectTimeout.fadeInInterval) {
+                    clearInterval(gameState.wrongLetterEffectTimeout.fadeInInterval);
+                }
+            }
+            
+            // Reset opacity to start fresh
+            gameState.wrongLetterEffectOpacity = 0;
+            opacityDisplay.textContent = gameState.wrongLetterEffectOpacity.toFixed(2);
+            
+            // Fade in effect (fast fade in)
+            const fadeInInterval = setInterval(() => {
+                gameState.wrongLetterEffectOpacity += 0.1;
+                opacityDisplay.textContent = gameState.wrongLetterEffectOpacity.toFixed(2);
+                if (gameState.wrongLetterEffectOpacity >= 0.8) { // Max opacity 0.8 for semi-transparent effect
+                    gameState.wrongLetterEffectOpacity = 0.8;
+                    opacityDisplay.textContent = gameState.wrongLetterEffectOpacity.toFixed(2);
+                    clearInterval(fadeInInterval);
+                    
+                    // Start fade out after 100ms (total duration: 100ms fade in + 100ms fade out = 200ms)
+                    setTimeout(() => {
+                        const fadeOutInterval = setInterval(() => {
+                            gameState.wrongLetterEffectOpacity -= 0.08;
+                            opacityDisplay.textContent = gameState.wrongLetterEffectOpacity.toFixed(2);
+                            if (gameState.wrongLetterEffectOpacity <= 0) {
+                                gameState.wrongLetterEffectOpacity = 0;
+                                opacityDisplay.textContent = gameState.wrongLetterEffectOpacity.toFixed(2);
+                                clearInterval(fadeOutInterval);
+                                gameState.wrongLetterEffectTimeout = null;
+                            }
+                        }, 20); // Faster fade out
+                    }, 100);
+                }
+            }, 20); // Fade in every 20ms
+            
+            // Store the timeout reference for cleanup
+            gameState.wrongLetterEffectTimeout = { fadeInInterval };
+        }
+        
+        function gameLoop() {
+            // Draw black background with smooth transition if wrong letter effect is active
+            if (gameState.wrongLetterEffectOpacity > 0) {
+                ctx.fillStyle = `rgba(0, 0, 0, ${gameState.wrongLetterEffectOpacity})`;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            } else {
+                // Normal background
+                ctx.fillStyle = 'lightblue';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw some test content
+                ctx.fillStyle = 'black';
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Press any letter key', canvas.width/2, canvas.height/2 - 20);
+                ctx.fillText('to test smooth wrong letter effect', canvas.width/2, canvas.height/2 + 20);
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Event listener for key presses
+        document.addEventListener('keydown', (e) => {
+            const pressedLetter = e.key.toUpperCase();
+            const isLetter = /^[A-Z]$/.test(pressedLetter);
+            
+            if (isLetter) {
+                console.log(`Letter pressed: ${pressedLetter}`);
+                activateWrongLetterEffect();
+            }
+        });
+        
+        // Start the game loop
+        gameLoop();
+    </script>
+</body>
+</html>

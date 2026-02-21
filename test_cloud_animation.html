@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Animation Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        canvas { border: 1px solid #000; margin: 20px 0; }
+        .info { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Cloud Animation Test</h1>
+    <div class="info">
+        <p>This test verifies that the cloud animation works correctly.</p>
+        <p>You should see animated clouds with letters changing between 4 different frames.</p>
+        <p>Each cloud should have its own animation timing.</p>
+    </div>
+    <canvas id="testCanvas" width="800" height="600"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('testCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Cloud animation state (shared for all clouds)
+        const cloudAnimation = {
+            frameCount: 4,  // 2x2 grid = 4 frames
+            frameWidth: 421,  // 842px / 2
+            frameHeight: 386.5,   // 773px / 2
+            getCurrentFrameX: function(frameIndex) {
+                return (frameIndex % 2) * this.frameWidth;
+            },
+            getCurrentFrameY: function(frameIndex) {
+                return Math.floor(frameIndex / 2) * this.frameHeight;
+            }
+        };
+        
+        // Cloud class for testing
+        class TestCloud {
+            constructor(letter, x, y, size) {
+                this.letter = letter;
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.radius = size / 2;
+                this.animationFrame = Math.floor(Math.random() * cloudAnimation.frameCount);
+                this.animationDelay = 0;
+                this.animationChangeInterval = 15 + Math.random() * 10; // Random interval
+                
+                this.cloudWithLetterImage = new Image();
+                this.cloudWithLetterImage.src = 'assets/cloud_with_letter.png';
+                this.cloudWithLetterImage.onerror = () => {
+                    console.log('Failed to load cloud with letter image');
+                };
+            }
+            
+            update() {
+                this.animationDelay++;
+                if (this.animationDelay >= this.animationChangeInterval) {
+                    this.animationDelay = 0;
+                    this.animationFrame = (this.animationFrame + 1) % cloudAnimation.frameCount;
+                }
+            }
+            
+            draw() {
+                if (this.cloudWithLetterImage.complete && this.cloudWithLetterImage.naturalWidth !== 0) {
+                    const frameX = cloudAnimation.getCurrentFrameX(this.animationFrame);
+                    const frameY = cloudAnimation.getCurrentFrameY(this.animationFrame);
+                    ctx.drawImage(
+                        this.cloudWithLetterImage,
+                        frameX, frameY, cloudAnimation.frameWidth, cloudAnimation.frameHeight,
+                        this.x - this.radius, this.y - this.radius, this.size, this.size
+                    );
+                } else {
+                    ctx.fillStyle = '#aaccff';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                // Draw letter
+                ctx.fillStyle = '#000';
+                ctx.font = `${Math.floor(this.size * 0.45)}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.letter, this.x, this.y);
+                
+                // Draw debug info
+                ctx.fillStyle = '#000';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Frame: ${this.animationFrame}`, this.x - this.radius, this.y + this.radius + 15);
+            }
+        }
+        
+        // Create test clouds
+        const clouds = [];
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        
+        for (let i = 0; i < 5; i++) {
+            const letter = letters[i];
+            const x = 150 + i * 150;
+            const y = 200;
+            const size = 100 + Math.random() * 40; // Random sizes between 100-140
+            clouds.push(new TestCloud(letter, x, y, size));
+        }
+        
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw some background
+            ctx.fillStyle = '#87CEEB'; // Sky blue
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw title
+            ctx.fillStyle = '#000';
+            ctx.font = '24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Cloud Animation Test - Each cloud animates independently', canvas.width / 2, 50);
+            
+            // Update and draw clouds
+            clouds.forEach(cloud => {
+                cloud.update();
+                cloud.draw();
+            });
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Start the test
+        gameLoop();
+    </script>
+</body>
+</html>

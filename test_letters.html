@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Letter Configuration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .letters {
+            font-family: monospace;
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .unique-check {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 3px;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Letter Configuration Test</h1>
+    
+    <div class="test-section">
+        <div class="test-title">Test 1: 10 Unique Letters (Normal Game)</div>
+        <div class="letters" id="test1-letters"></div>
+        <div class="unique-check" id="test1-check"></div>
+    </div>
+
+    <div class="test-section">
+        <div class="test-title">Test 2: 26 Unique Letters (All Letters)</div>
+        <div class="letters" id="test2-letters"></div>
+        <div class="unique-check" id="test2-check"></div>
+    </div>
+
+    <div class="test-section">
+        <div class="test-title">Test 3: 30 Letters (More than available - should allow duplicates)</div>
+        <div class="letters" id="test3-letters"></div>
+        <div class="unique-check" id="test3-check"></div>
+    </div>
+
+    <div class="test-section">
+        <div class="test-title">Test 4: 5 Unique Letters (Easy Mode)</div>
+        <div class="letters" id="test4-letters"></div>
+        <div class="unique-check" id="test4-check"></div>
+    </div>
+
+    <script>
+        // Letter configuration (same as in script.js)
+        const LETTERS_CONFIG = {
+            availableLetters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+            useUniqueLetters: true, // Ensure each letter appears only once
+            getLetters: function(count) {
+                if (!this.useUniqueLetters || count > this.availableLetters.length) {
+                    // If we need more letters than available or unique letters are disabled,
+                    // return random letters with possible duplicates
+                    let result = '';
+                    for (let i = 0; i < count; i++) {
+                        const randomIndex = Math.floor(Math.random() * this.availableLetters.length);
+                        result += this.availableLetters[randomIndex];
+                    }
+                    return result;
+                } else {
+                    // Return unique letters by shuffling and taking first 'count' letters
+                    const shuffled = this.availableLetters.split('').sort(() => 0.5 - Math.random());
+                    return shuffled.slice(0, count).join('');
+                }
+            }
+        };
+
+        // Function to check if all letters are unique
+        function checkUniqueLetters(letters) {
+            const uniqueLetters = new Set(letters);
+            return uniqueLetters.size === letters.length;
+        }
+
+        // Function to format letters for display
+        function formatLetters(letters) {
+            return letters.split('').join(' ');
+        }
+
+        // Run tests
+        function runTests() {
+            // Test 1: 10 unique letters
+            const test1Letters = LETTERS_CONFIG.getLetters(10);
+            document.getElementById('test1-letters').textContent = formatLetters(test1Letters);
+            const test1Unique = checkUniqueLetters(test1Letters);
+            document.getElementById('test1-check').innerHTML = 
+                `Unique letters: <span class="${test1Unique ? 'success' : 'error'}">${test1Unique ? 'PASS ✓' : 'FAIL ✗'}</span>`;
+
+            // Test 2: 26 unique letters (all letters)
+            const test2Letters = LETTERS_CONFIG.getLetters(26);
+            document.getElementById('test2-letters').textContent = formatLetters(test2Letters);
+            const test2Unique = checkUniqueLetters(test2Letters);
+            document.getElementById('test2-check').innerHTML = 
+                `Unique letters: <span class="${test2Unique ? 'success' : 'error'}">${test2Unique ? 'PASS ✓' : 'FAIL ✗'}</span>`;
+
+            // Test 3: 30 letters (more than available)
+            const test3Letters = LETTERS_CONFIG.getLetters(30);
+            document.getElementById('test3-letters').textContent = formatLetters(test3Letters);
+            const test3Unique = checkUniqueLetters(test3Letters);
+            document.getElementById('test3-check').innerHTML = 
+                `Unique letters: <span class="${test3Unique ? 'success' : 'error'}">${test3Unique ? 'PASS ✓' : 'FAIL ✗ (Expected - duplicates allowed when count > 26)'}</span>`;
+
+            // Test 4: 5 unique letters
+            const test4Letters = LETTERS_CONFIG.getLetters(5);
+            document.getElementById('test4-letters').textContent = formatLetters(test4Letters);
+            const test4Unique = checkUniqueLetters(test4Letters);
+            document.getElementById('test4-check').innerHTML = 
+                `Unique letters: <span class="${test4Unique ? 'success' : 'error'}">${test4Unique ? 'PASS ✓' : 'FAIL ✗'}</span>`;
+        }
+
+        // Run tests when page loads
+        window.onload = runTests;
+    </script>
+</body>
+</html>
